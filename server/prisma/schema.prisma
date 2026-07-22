@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductCategory {
+  Serums
+  Shampoos
+  Supplements
+  Oils
+  Kits
+}
+
+enum FaqCategory {
+  General
+  Products
+  Consultation
+  Transplant
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  mobile    String   @unique
+  name      String?
+  email     String?
+  createdAt DateTime @default(now())
+
+  orders        Order[]
+  bookings      Booking[]
+  hairAnalyses  HairAnalysis[]
+  reviews       Review[]
+}
+
+model OtpRequest {
+  id        String   @id @default(cuid())
+  mobile    String
+  code      String
+  expiresAt DateTime
+  consumed  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([mobile])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+}
+
+model Doctor {
+  id               String   @id @default(cuid())
+  name             String
+  specialty        String
+  experience       Int
+  degree           String
+  description      String
+  photo            String
+  rating           Float    @default(4.8)
+  availableTimings String[]
+  email            String
+  phone            String
+  clinicAddress    String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Product {
+  id               String          @id @default(cuid())
+  name             String
+  category         ProductCategory
+  shortDescription String
+  description      String
+  price            Float
+  rating           Float           @default(4.5)
+  reviewsCount     Int             @default(0)
+  image            String
+  ingredients      String[]
+  benefits         String[]
+  howToUse         String
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  reviews    Review[]
+  orderItems OrderItem[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  userName  String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
+  fullName      String
+  phone         String
+  email         String
+  address       String
+  city          String
+  postalCode    String
+  total         Float
+  paymentMethod String
+  status        OrderStatus @default(PENDING)
+  createdAt     DateTime    @default(now())
+
+  items OrderItem[]
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id])
+  productName String
+  price       Float
+  quantity    Int
+}
+
+model Booking {
+  id        String        @id @default(cuid())
+  userId    String?
+  user      User?         @relation(fields: [userId], references: [id])
+  name      String
+  phone     String
+  email     String
+  date      String
+  time      String
+  doctorId  String?
+  doctor    Doctor?       @relation(fields: [doctorId], references: [id])
+  concern   String
+  reason    String
+  status    BookingStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+model HairAnalysis {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  fullName  String
+  email     String
+  phone     String
+  score     Int
+  level     String
+  formData  Json
+  createdAt DateTime @default(now())
+}
+
+model BlogPost {
+  id        String   @id @default(cuid())
+  title     String
+  category  String
+  summary   String
+  content   String
+  author    String
+  date      String
+  image     String
+  readTime  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id          String  @id @default(cuid())
+  name        String
+  review      String
+  rating      Float
+  image       String
+  beforeImage String?
+  afterImage  String?
+  condition   String
+  treatment   String
+}
+
+model Faq {
+  id       String      @id @default(cuid())
+  question String
+  answer   String
+  category FaqCategory
+}
