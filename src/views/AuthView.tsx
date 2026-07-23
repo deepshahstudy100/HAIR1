@@ -187,7 +187,7 @@ export const AuthView: React.FC = () => {
         <img
           src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1920"
           alt="Ludhiana Hair Studio Background"
-          className="w-full h-full object-cover object-center opacity-30 scale-105 filter blur-[2px] transition-transform duration-1000"
+          className="w-full h-full object-cover object-center opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/80 to-gray-950/60" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,125,91,0.25)_0%,transparent_70%)]" />
@@ -204,7 +204,7 @@ export const AuthView: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 flex flex-col items-center text-center space-y-8"
+              className="bg-gray-900/95 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 flex flex-col items-center text-center space-y-8"
             >
               {/* Brand Logo & Header */}
               <div className="flex flex-col items-center gap-3">
@@ -272,7 +272,7 @@ export const AuthView: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="bg-gray-900/85 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 space-y-6"
+              className="bg-gray-900/95 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 space-y-6"
             >
               {/* Top Navigation */}
               <div className="flex items-center justify-between pb-2">
@@ -388,7 +388,7 @@ export const AuthView: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="bg-gray-900/85 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 space-y-6"
+              className="bg-gray-900/95 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/80 space-y-6"
             >
               {/* Top Navigation */}
               <div className="flex items-center justify-between pb-2">
